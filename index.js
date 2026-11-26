@@ -1,83 +1,83 @@
 // ============ Philia（酒馆助手脚本）============
-// 黑白卡片风 UI / 缩略图多重兜底加载 / 角标多选 / 点图直接应用 / 自定义标题·签名·头像·壁纸·主色
-// 新增：美化页「批量」多选删除 · 标签栏「预览」3D 翻页预览美化（只同时渲染 3 张，轻量）
-(() => {
-  const P = window.parent;
-  const D = P.document;
-  const $P = P.$;
-  const ID = 'bgmgr';
-  const KEY = 'bgmgr_theme_map';
-  const CFG = 'bgmgr_cfg';
+  
+===========菲利娅（酒馆助手脚本）============常数P=窗户.parent；const P=窗户.parent；窗户.parent；const P=窗户.parent；窗户.parent；const P=窗户.parent；窗户.parent；const P=窗户.parent；
+(() => {() => {
+常数P
+常数D=P。文件；Const D=P.文件；
+const$P=P.$；const$P=P.$；
+常量ID='bgmgr'；const ID = 'bgmgr';
+Const KEY='bgmgr_theme_map'；const KEY='bgmgr_theme_map'；KEY='bgmgr_theme_map'；const KEY='bgmgr_theme_map'；KEY='bgmgr_theme_map'；const KEY='bgmgr_theme_map'；KEY='bgmgr_theme_map'；const KEY='bgmgr_theme_map'；
+Const CFG='bgmgr_cfg'；const CFG = 'bgmgr_cfg';
 
-  // ---------- 清理旧实例 ----------
-  D.getElementById(ID + '-root')?.remove();
-  D.getElementById(ID + '-style')?.remove();
-  D.getElementById(ID + '-menu')?.remove();
-  D.getElementById(ID + '-fx')?.remove();
-  if (P.__bgmgr_timer) clearInterval(P.__bgmgr_timer);
-  P.__bgmgr_swap = false; // 上次扫描中途被重载会遗留这个标记，导致绑定背景永远不生效
-  const GEN = (P.__bgmgr_gen = (P.__bgmgr_gen || 0) + 1); // 旧实例的扫描循环会据此自动退出
-  $P(D).off('.' + ID).off('.' + ID + 'snap');
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
+// ---------- 清理旧实例 ----------// ---------- 清理旧实例 ----------
+获取ElementById (((ID+'-root') 删除;获取ElementById (((ID+'-root') 删除;获取ElementById (((ID+'-root') 删除;获取ElementById (((ID+'-root') 删除;.getElementById(ID+'-root')？.移除()；D.getElementById(ID+'-root')？.移除()；.getElementById(ID+'-root')？.移除()；D.getElementById(ID+'-root')？.移除()；
+D。getElementById(ID+'-style')？。remove()；D.getElementById(ID+'-style')？。移除()；
+删除 ();D.getElementById(ID+'-菜单')?.删除 ();D.getElementById(ID+'-菜单')?.删除 ();D.getElementById(ID+'-菜单')?.删除 ();D.getElementById(ID+'-菜单')?.删除 ();.getElementById(ID+'-菜单')？.移除()；D.getElementById(ID+'-菜单')？.移除()；.getElementById(ID+'-菜单')？.移除()；D.getElementById(ID+'-菜单')？.移除()；
+D。getElementById(ID+'-fx')？。remove()；D.getElementById(ID+'-fx')？.移除()；
+if(P.__bgmgr_timer)clearInterval(P.__bgmgr_timer)；if(P.__bgmgr_timer)clearInterval(P.__bgmgr_timer)；(P.__bgmgr_timer)clearInterval(P.__bgmgr_timer)；if(P.__bgmgr_timer)clearInterval(P.__bgmgr_timer)；(P.__bgmgr_timer)clearInterval(P.__bgmgr_timer)；if(P.__bgmgr_timer)clearInterval(P.__bgmgr_timer)；(P.__bgmgr_timer)clearInterval(P.__bgmgr_timer)；if(P.__bgmgr_timer)clearInterval(P.__bgmgr_timer)；
+  P.__bgmgr_swap = false; // 上次扫描中途被重载会遗留这个标记，导致绑定背景永远不生效P.__bgmgr_swap = false; // 上次扫描中途被重载会遗留这个标记，导致绑定背景永远不生效
+  Const GEN = (P.__bgmgr_gen = (P.__bgmgr_gen || 0) + 1); // 旧实例的扫描循环会据此自动退出const GEN = (P.__bgmgr_gen = (P.__bgmgr_gen || 0) + 1); // 旧实例的扫描循环会据此自动退出
+$P(D)。关('。'+ID)。关('。'+ID+'snap')；$P(D)。关('。'+ID).关('.'+ID+'snap')；(D)。关('。'+ID)。关('。'+ID+'snap')；$P(D)。关('。'+ID).关('.'+ID+'snap')；(D)。关('。'+ID)。关('。'+ID+'snap')；$P(D)。关('。'+ID).关('.'+ID+'snap')；(D)。关('。'+ID)。关('。'+ID+'snap')；$P(D)。关('。'+ID).关('.'+ID+'snap')；
+const sleep=ms=>新承诺(r=>setTimeout(r，ms))；const sleep=ms=>新承诺(r=>setTimeout(r，ms))；sleep=ms=>新承诺(r=>setTimeout(r，ms))；const sleep=ms=>新承诺(r=>setTimeout(r，ms))；sleep=ms=>新承诺(r=>setTimeout(r，ms))；const sleep=ms=>新承诺(r=>setTimeout(r，ms))；sleep=ms=>新承诺(r=>setTimeout(r，ms))；const sleep=ms=>新承诺(r=>setTimeout(r，ms))；
 
-  // ---------- 工具 ----------
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const toast = (m, t = 'info') => (P.toastr?.[t] ? P.toastr[t](m) : console.log(m));
-  const hdr = (json = true) => {
-    const h = { ...P.SillyTavern.getContext().getRequestHeaders() };
-    if (!json) { delete h['Content-Type']; delete h['content-type']; }
-    return h;
+  // ---------- 工具 ----------// ---------- 工具 ----------
+  Const ESC = s => String(s).取代(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));Const ESC = s => String(s).取代(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+Const toast=(m，t='info')=>(P.toastr？.[t]？P.toastr[t](米)：console.时间(米))；const toast = (米, t = 'info') => (P.toastr?.[t] ? P.toastr[t](米) : 控制台.时间(米));toast=(m，t='info')=>(P.toastr？.[t]？P.toastr[t](米)：console.时间(米))；const toast = (米, t = 'info') => (P.toastr?.[t] ? P.toastr[t](米) : 控制台.时间(米));
+Const 其他=(没有=没有)=>{Const 其他 = (没有 = 没有) => {
+常数h={。。。P。SilyTavern.没有().需要的头条()}；const H={。。。P。傻酒馆。getContext().需要的头条()}；
+if(！JSON){删除 没有["内容类型"]；delete 没有["内容类型"]；}if(！JSON){删除 没有["内容类型"]；delete 没有["内容类型"]；}
+返回H；返回h；
   };
-  const getMap = () => { try { return JSON.parse(P.localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
-  const setMap = m => P.localStorage.setItem(KEY, JSON.stringify(m));
-  const DEF = { title: 'Philia', sub: "I'm the only one still thinking of you.", avatar: '', accent: '#000000', dark: false, wall: '', veil: 88, tmode: 'all', bfx: { bright: 100, op: 100, bl: 0 } };
-  const getCfg = () => { try { return { ...DEF, ...JSON.parse(P.localStorage.getItem(CFG) || '{}') }; } catch { return { ...DEF }; } };
-  const setCfg = c => { try { P.localStorage.setItem(CFG, JSON.stringify(c)); } catch { toast('保存设置失败（可能图片太大）', 'error'); } };
-  let cfg = getCfg();
-  cfg.bfx = { ...DEF.bfx, ...(cfg.bfx || {}) };
-  const META = 'bgmgr_theme_meta';
-  const getMeta = () => { try { return { pins: [], cats: {}, list: [], ...JSON.parse(P.localStorage.getItem(META) || '{}') }; } catch { return { pins: [], cats: {}, list: [] }; } };
-  const setMeta = m => P.localStorage.setItem(META, JSON.stringify(m));
-  const blurPx = v => +(Math.pow(v / 100, 2) * 12).toFixed(2); // 0-100 滑块，低段更细腻
-  function applyBgFx() {
-    let el = D.getElementById(ID + '-fx');
-    if (!el) { el = D.createElement('style'); el.id = ID + '-fx'; D.head.appendChild(el); }
-    const f = cfg.bfx, px = blurPx(f.bl);
-    el.textContent = (f.bright == 100 && f.op == 100 && px == 0) ? '' :
-      `#bg1,#bg_custom{filter:brightness(${f.bright}%) blur(${px}px)!important;opacity:${f.op / 100}!important;${px >= 1 ? 'transform:scale(1.05);' : ''}}`;
+Const 没有=()=>{尝试{返回 JSON.解析(P.localStorage.没有(KEY)||'{}')；}赶上{返回{}；}}；const 没有 = () => { 尝试 { 返回 JSON.解析(P.localStorage.没有(KEY) || '{}'); } 赶上 { 返回 {}; } };
+Const SetMap=米=>P.localStorage.setitem(KEY，JSON.Stringify(米))；const 没有 = 米 => P.localStorage.setitem(KEY, JSON.使字符串化(米));
+Const 定义={title：'Philia'，sub："只有我还在想着你。"，头像："，重音：'#000000'，深色：假，墙："，面纱：88，tmode：'all'，bfx：{bright:100，op:100，bl:0}}；const DEF = { title: 'Philia', sub: "I'm the only one still thinking of you.", 没有: '', accent: '#000000', dark: false, wall: '', veil: 88, tmode: 'all', BFX: { 明亮的: 100, 操作: 100, BL: 0 } };
+Const getCfg=()=>{尝试{返回{...DEF，...JSON.解析(P.localStorage.没有(CFG)||'{}')}；}赶上{返回{...定义}；}}；const getCfg = () => { 尝试 { 返回 { ...定义, ...JSON.解析(P.localStorage.没有(CFG) || '{}') }; } 赶上 { 返回 { ...定义 }; } };
+Const 设置Cfg=c=>{尝试{P.localStorage.setitem(CFG，JSON.使字符串化(c))；}赶上{toast('保存设置失败(可能图片太大)'，'error')；}}；const 设置Cfg = c => { 尝试 { P.localStorage.setitem(CFG, JSON.使字符串化(c)); } 赶上 { toast('保存设置失败（可能图片太大）', 'error'); } };
+设cfg=getCfg()；
+CFG.BFX={...定义.bfx，...(CFG.BFX||{})}；cfg.BFX={...定义.bfx，...(CFG.BFX||{})}；
+Const 元='bgmgr_theme_Meta'；const 元='bgmgr_theme_Meta'；
+Const getMeta=()=>{尝试{返回{pin：[]，cats：{}，list：[]，...JSON.解析(P.localStorage.没有(元)||'{}')}；}赶上{返回{pin：[]，cats：{}，list：[]}；}}；const getMeta = () => { 尝试 { 返回 { 销: [], 猫: {}, 列表: [], ...JSON.解析(P.localStorage.没有(元) || '{}') }; } 赶上 { 返回 { 销: [], 猫: {}, 列表: [] }; } };
+Const setMeta=米=>P.localStorage.setitem(META，JSON.Stringify(米))；const setMeta = 米 => P.localStorage.setitem(元, JSON.使字符串化(米));
+Const blurPx=v=>+(数学.POW(v/100，2)*12).toFixed(2)；//0-100滑块，低段更细腻const blurPx = v => +(Math.pow(v / 100, 2) * 12).toFixed(2); // 0-100 滑块，低段更细腻
+函数applyBgFx(){函数applyBgFx(){
+设el=D.getElementById(ID+'-fx')；let 埃尔 = D.getElementById(ID + '-fx');
+如果(！El){埃尔=d.createElement('样式')；el.ID=ID+'-fx'；D.头.appendChild(埃尔)；}if (!埃尔) { 埃尔 = D.createElement('样式'); 埃尔.身份标识 = ID + '-fx'; D.头.appendChild(埃尔); }
+Const f=CFG.BFX，px=blurPx(f.BL)；const f = CFG.BFX, PX = blurPx(f.BL);
+埃尔.textContent=(f.明亮的==100&&f.操作==100&&PX==0)？"：el.textContent = (f.bright == 100 && f.op == 100 && px == 0) ? '' :
+'#bg1，#bg_custom{filter:brightness(${f.明亮的}%)模糊(${px}px)！重要；不透明度：${f.op/100}！重要；${px>=1？'变换：比例(1.05)；'："}}'；'#bg1，#bg_custom{filter:brightness(${f.明亮的}%)模糊(${PX}px)！important；不透明度：${f。操作/100}！重要；${PX>=1？'变换：比例(1.05)；'："}}'；
   }
-  const curTheme = () => D.querySelector('#themes')?.value || '';
-  const themes = () => [...D.querySelectorAll('#themes option')].map(o => o.value);
-  const curBgName = () => {
-    const s = D.querySelector('#bg1')?.style.backgroundImage || '';
-    const m = s.match(/backgrounds\/([^"')]+)/);
-    try { return m ? decodeURIComponent(m[1]) : ''; } catch { return m ? m[1] : ''; }
+Const curTheme=()=>D.querySelector('#个主题')？.价值||"；Const curTheme=()=>D.querySelector('#themes')？.value||"；
+Const 主题背景=()=>[...D.querySelectorAll('#themes选项')].地图(o=>o.价值)；const 主题背景 = () => [...D.querySelectorAll('#个主题选项')].地图(o => o.价值);
+Const curBgName=()=>{Const curBgName = () => {
+常数s=D.querySelector('#bg1')？.风格。BackgroundImage||"；常量s=D。querySelector('#bg1')？。风格。BackgroundImage||"；
+Const 米=s.匹配(/backgrounds\/([^"')]+)/)；const 米 = s.匹配(/backgrounds\/([^"')]+)/);
+尝试{返回 m？decodeURIComponent(米[1])："；}catch{return m？m[1]："；}尝试 { 返回 米 ? decodeURIComponent(米[1]) : ''; } 赶上 { 返回 米 ? 米[1] : ''; }
   };
 
-  // ---------- 图片加载（多重兜底，解决不显示） ----------
-  const base = P.location.origin + P.location.pathname.replace(/[^/]*$/, '');
-  const urlCache = (P.__bgmgr_urls = P.__bgmgr_urls || {});
-  function candidates(name) {
-    const e = encodeURIComponent(name);
-    const dom = D.querySelector(`.bg_example[bgfile="${CSS.escape(name)}"] img`)?.getAttribute('src');
-    return [...new Set([
-      dom && new URL(dom, base).href,
-      `${base}thumbnail?type=bg&file=${e}`,
-      `${base}backgrounds/${e}`,
-      `${P.location.origin}/thumbnail?type=bg&file=${e}`,
-      `${P.location.origin}/backgrounds/${e}`,
+  // ---------- 图片加载（多重兜底，解决不显示） ----------// ---------- 图片加载（多重兜底，解决不显示） ----------
+Const 基地=P.位置信息.起源+P.位置信息.路径名.取代(/[^/]*$/，")；Const 基地 = P.位置信息.起源 + P.位置信息.路径名.取代(/[^/]*$/, '');
+")；Const 基地 = P.位置信息.起源 + P.位置信息.路径名.取代(/[^/]*$/, '');
+  功能 candidates(name) {
+    Const e = encodeURIComponent(name);
+    Const dom = D.querySelector(`.bg_example[bgfile="${CSS.escape(name)}"] img`)?.getAttribute('src');
+    返回 [...新 Set([
+      dom && 新 URL(dom, 基地).href,
+      `${基地}thumbnail?type=bg&file=${e}`,
+      `${基地}backgrounds/${e}`,
+      `${P.位置信息.起源}/thumbnail?type=bg&file=${e}`,
+      `${P.位置信息.起源}/backgrounds/${e}`,
     ].filter(Boolean))];
   }
-  async function loadImg(img, name, full) {
-    if (urlCache[(full ? 'f:' : 't:') + name]) { img.src = urlCache[(full ? 'f:' : 't:') + name]; return; }
-    const list = full ? candidates(name).filter(u => u.includes('backgrounds/')) : candidates(name);
-    let i = 0;
-    const next = async () => {
-      if (i < list.length) { img.src = list[i++]; return; }
+  async 功能 loadImg(img, name, full) {
+    if (urlCache[(full ? 'f:' : 't:') + name]) { img.src = urlCache[(full ? 'f:' : 't:') + name]; 返回; }
+    Const 列表 = full ? candidates(name).filter(u => u.includes('backgrounds/')) : candidates(name);
+    让 i = 0;
+    Const next = async () => {
+      if (i < 列表.length) { img.src = 列表[i++]; 返回; }
       // 终极兜底：带登录凭据 fetch 成 blob
-      for (const u of candidates(name)) {
-        try {
-          const r = await P.fetch(u, { headers: hdr(false), credentials: 'include' });
+      for (Const u of candidates(name)) {
+        尝试 {
+          Const r = await P.fetch(u, { headers: 其他(false), credentials: 'include' });
           if (r.ok) {
             const b = await r.blob();
             if (b.type.startsWith('image/')) {
